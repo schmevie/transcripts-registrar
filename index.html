@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Northbridge Technical University | Registrar Portal</title>
+<style>
+    body {
+        margin: 0;
+        font-family: "Segoe UI", Arial, sans-serif;
+        background-color: #f3f5f7;
+        color: #1f2d3d;
+    }
+
+    .header {
+        background-color: #0c2340;
+        color: white;
+        padding: 20px 40px;
+        font-size: 22px;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+    }
+
+    .sub-header {
+        background-color: #e6e9ed;
+        padding: 10px 40px;
+        font-size: 14px;
+        color: #555;
+        border-bottom: 1px solid #d1d5da;
+    }
+
+    .container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 80vh;
+    }
+
+    .login-box {
+        background: white;
+        padding: 40px;
+        width: 360px;
+        border: 1px solid #d9dee3;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    }
+
+    .login-box h2 {
+        margin-top: 0;
+        margin-bottom: 25px;
+        font-weight: 500;
+        text-align: center;
+    }
+
+    input {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 15px;
+        border: 1px solid #cfd6dd;
+        font-size: 14px;
+    }
+
+    button {
+        width: 100%;
+        padding: 10px;
+        background-color: #0c2340;
+        color: white;
+        border: none;
+        font-size: 14px;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background-color: #132f57;
+    }
+
+    .error {
+        color: #c0392b;
+        font-size: 13px;
+        margin-bottom: 10px;
+        display: none;
+    }
+
+    .dashboard {
+        display: none;
+        padding: 40px;
+    }
+
+    .card {
+        background: white;
+        padding: 25px;
+        border: 1px solid #d9dee3;
+        margin-top: 20px;
+        max-width: 800px;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 15px;
+    }
+
+    th, td {
+        border: 1px solid #d9dee3;
+        padding: 10px;
+        text-align: left;
+        font-size: 14px;
+    }
+
+    th {
+        background-color: #f0f2f5;
+        font-weight: 600;
+    }
+
+    .footer {
+        text-align: center;
+        font-size: 12px;
+        padding: 20px;
+        color: #777;
+        border-top: 1px solid #d9dee3;
+        margin-top: 40px;
+    }
+</style>
+</head>
+<body>
+
+<div class="header">
+    Northbridge Technical University
+</div>
+<div class="sub-header">
+    Office of the Registrar | Secure Administrative Access
+</div>
+
+<div class="container" id="loginContainer">
+    <div class="login-box">
+        <h2>Registrar Login</h2>
+        <div class="error" id="errorMsg">Invalid credentials. Please try again.</div>
+        <input type="email" id="email" placeholder="University Email">
+        <input type="password" id="password" placeholder="Password">
+        <button onclick="login()">Sign In</button>
+    </div>
+</div>
+
+<div class="dashboard" id="dashboard">
+    <h2>2025 – 2026 Academic Transcripts</h2>
+    <div class="card">
+        <strong>Student Name:</strong> Gordon Hayes<br>
+        <strong>Student ID:</strong> NTU-2025-4438<br>
+        <strong>Status:</strong> Active<br>
+        <strong>Program:</strong> Computer Science (B.S.)
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>Term</th>
+                    <th>Course</th>
+                    <th>Credits</th>
+                    <th>Grade</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Fall 2025</td>
+                    <td>Advanced Systems Architecture</td>
+                    <td>4</td>
+                    <td>A</td>
+                </tr>
+                <tr>
+                    <td>Fall 2025</td>
+                    <td>Machine Learning Applications</td>
+                    <td>3</td>
+                    <td>A-</td>
+                </tr>
+                <tr>
+                    <td>Spring 2026</td>
+                    <td>Distributed Computing</td>
+                    <td>4</td>
+                    <td>In Progress</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="footer">
+        © 2026 Northbridge Technical University | Registrar System v3.8.2
+    </div>
+</div>
+
+<script>
+function login() {
+    const email = document.getElementById("email").value;
+    const password = document.getElementById("password").value;
+
+    if (email === "gordon@tech.com" && password === "ilikeshogun") {
+        document.getElementById("loginContainer").style.display = "none";
+        document.getElementById("dashboard").style.display = "block";
+    } else {
+        document.getElementById("errorMsg").style.display = "block";
+    }
+}
+</script>
+
+</body>
+</html>
